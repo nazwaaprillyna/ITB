@@ -1,0 +1,133 @@
+index.html
+100%
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Institut Teknologi Bandung (ITB)</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top" data-bs-theme="dark">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">🏛️ Institut Teknologi Bandung</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Buka menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto me-3">
+        <li><a class="nav-link" href="#program">Program studi</a></li>
+        <li><a class="nav-link" href="#kabar">Berita dan agenda</a></li>
+      </ul>
+      <button id="tombolTema" class="btn btn-outline-light btn-sm me-2"></button>
+      <button class="btn btn-emas btn-sm" data-bs-toggle="modal" data-bs-target="#daftar">Daftar</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="surya"></div>
+  <div class="container isi pt-5">
+    <h1 class="col-lg-9">Harmoni inovasi di Institut Teknologi Bandung</h1>
+    <p class="fs-5 col-lg-6">Seleksi Mandiri ITB (SM-ITB) ditutup dalam <strong id="sisa"></strong> hari.</p>
+    <button class="btn btn-emas btn-lg me-2 mb-2" data-bs-toggle="modal" data-bs-target="#daftar">Daftar sekarang</button>
+    <a class="btn btn-outline-light btn-lg mb-2" href="#program">Lihat program studi</a>
+  </div>
+  <!-- Siluet Aula Barat / Timur ITB -->
+  <svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g fill="#002f6c">
+      <path d="M160 175h280v115H160zM760 175h280v115H760zM430 115h340v175H430z"/>
+      <path d="M400 120 600 35 800 120z"/>
+      <path d="M555 55h90v20h-90z"/>
+      <path d="M597 5h6v35h-6z"/>
+      <path d="M0 272Q180 235 350 265T680 260T980 265T1200 248V300H0Z"/>
+    </g>
+    <path d="M602 6h36l-10 10 10 10h-36Z" fill="#e8b123"/>
+    <g id="jendela" style="fill:var(--jendela)"></g>
+  </svg>
+</header>
+
+<main>
+  <div class="container py-5">
+    <div class="row text-center g-4">
+      <div class="col-6 col-md-3"><div class="angka" data-n="26000" data-s="+">0</div>Mahasiswa aktif</div>
+      <div class="col-6 col-md-3"><div class="angka" data-n="12">0</div>Fakultas & sekolah</div>
+      <div class="col-6 col-md-3"><div class="angka" data-n="1500" data-s="+">0</div>Dosen & peneliti</div>
+      <div class="col-6 col-md-3"><div class="angka" data-n="95" data-s="%">0</div>Lulusan terserap kerja</div>
+    </div>
+  </div>
+
+  <section id="program" class="container py-4">
+    <h2>Pilih program studimu</h2>
+    <div class="nav nav-pills my-3" id="filter">
+      <button class="nav-link active" data-f="semua">Semua</button>
+      <button class="nav-link" data-f="tek">Rekayasa & Teknologi</button>
+      <button class="nav-link" data-f="eko">Bisnis & Manajemen</button>
+      <button class="nav-link" data-f="seni">Seni & Desain</button>
+    </div>
+    <div class="row g-4" id="kartu"></div>
+  </section>
+
+  <section id="kabar" class="container py-5">
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <h2>Berita kampus</h2>
+        <div id="geser" class="carousel slide rounded-4 overflow-hidden text-white" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active"><div class="berita p-5 d-flex flex-column justify-content-end" style="background:linear-gradient(135deg,#002f6c,#00539c)"><h3>Tim robotika ITB raih juara internasional</h3><p>Inovasi robot otonom buatan mahasiswa STEI dan FTMD unggul di kompetisi Asia.</p></div></div>
+            <div class="carousel-item"><div class="berita p-5 d-flex flex-column justify-content-end" style="background:linear-gradient(135deg,#0a3622,#146c43)"><h3>Pusat riset energi baru terbarukan diresmikan</h3><p>Laboratorium kolaborasi lintas fakultas di Kampus Ganesha siap beroperasi.</p></div></div>
+            <div class="carousel-item"><div class="berita p-5 d-flex flex-column justify-content-end" style="background:linear-gradient(135deg,#5a3e00,#b38200)"><h3>Pameran Pasar Seni dan Desain Mahasiswa</h3><p>Karya kreatif dari FSRD menghidupkan kembali ruang publik kampus.</p></div></div>
+          </div>
+          <button class="carousel-control-prev" data-bs-target="#geser" data-bs-slide="prev" aria-label="Sebelumnya"><span class="carousel-control-prev-icon"></span></button>
+          <button class="carousel-control-next" data-bs-target="#geser" data-bs-slide="next" aria-label="Berikutnya"><span class="carousel-control-next-icon"></span></button>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <h2>Agenda</h2>
+        <div class="accordion" id="agenda">
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#a1">15 Januari 2027: ITB Open House</button></h3><div id="a1" class="accordion-collapse collapse show" data-bs-parent="#agenda"><div class="accordion-body">Tur Kampus Ganesha, konsultasi fakultas, dan pameran inovasi mahasiswa.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#a2">20 Februari 2027: Studium Generale</button></h3><div id="a2" class="accordion-collapse collapse" data-bs-parent="#agenda"><div class="accordion-body">Kuliah umum tentang kecerdasan buatan dan transisi energi berkelanjutan.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#a3">31 Maret 2027: Pendaftaran SM-ITB ditutup</button></h3><div id="a3" class="accordion-collapse collapse" data-bs-parent="#agenda"><div class="accordion-body">Lengkapi berkas portofolio dan pendaftaran sebelum tanggal ini.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pmb text-center py-4">
+  <div class="container">
+    <p class="mb-1 fw-semibold">Tugas Desain Website Lanjutan — Institut Teknologi Bandung</p>
+    <p class="mb-0 small opacity-75">Nazwa Aprillyna • NIM: 25220239 • Kelas SI 3H</p>
+  </div>
+</footer>
+
+<div class="modal fade" id="info" tabindex="-1" aria-labelledby="namaProdi" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+    <div class="modal-header"><h3 class="modal-title fs-5" id="namaProdi"></h3><button class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+    <div class="modal-body" id="prospek"></div>
+    <div class="modal-footer"><button class="btn btn-emas" data-bs-toggle="modal" data-bs-target="#daftar">Daftar di prodi ini</button></div>
+  </div></div>
+</div>
+
+<div class="modal fade" id="daftar" tabindex="-1" aria-labelledby="judulDaftar" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><form class="modal-content" id="formDaftar" novalidate>
+    <div class="modal-header"><h3 class="modal-title fs-5" id="judulDaftar">Pendaftaran mahasiswa baru ITB</h3><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+    <div class="modal-body">
+      <label class="form-label" for="nama">Nama lengkap</label><input class="form-control mb-3" id="nama" required>
+      <label class="form-label" for="email">Email</label><input class="form-control mb-3" id="email" type="email" required>
+      <label class="form-label" for="pilih">Program studi</label><select class="form-select" id="pilih" required></select>
+    </div>
+    <div class="modal-footer"><button class="btn btn-emas">Kirim pendaftaran</button></div>
+  </form></div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div class="toast" id="toast" role="status"><div class="toast-body">Formulir sudah lengkap. Ini simulasi, data belum dikirim.</div></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
